@@ -1,0 +1,66 @@
+<!--
+
+    Copyright (C) 2009-2022 SAP SE or an SAP affiliate company. All rights reserved.
+
+-->
+<mvc:View id="idEditProblemDetailsDialogView" controllerName="i2d.eam.malfunction.manages1.controller.fragment.EditProblemDetailsDialog"
+	xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc" xmlns:semantic="sap.m.semantic"
+	xmlns:smartfield="sap.ui.comp.smartfield" xmlns:smartform="sap.ui.comp.smartform" xmlns="sap.m"
+	xmlns:customData="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+	<Dialog contentWidth="60rem" id="pmMalfuncManageDialogEditProblemDetails" stretch="{device>/system/phone}"
+		title="{i18n>xtit.editProblemDetails}">
+		<content>
+			<smartform:SmartForm editTogglable="false" editable="true" flexEnabled="true" id="malfuncManageSmartFormEditProblemDetails">
+				<smartform:layout>
+					<smartform:Layout id="malfuncManageSmartFormEditProblemDetailsLayout" columnsL="1" columnsM="1" emptySpanL="1" emptySpanM="0"
+						labelSpanL="12" labelSpanM="12"></smartform:Layout>
+				</smartform:layout>
+				<smartform:groups>
+					<smartform:Group id="malfuncManageSmartFormEditProblemDetailsGroup">
+						<smartform:GroupElement id="malfuncManageGroupElementTechObj">
+							<smartfield:SmartField fieldGroupIds="TechnicalObject" id="malfuncManageSmartFieldTechObj" mandatory="true" showValueHelp="false"
+								value="{TechnicalObjectForEdit}"/>
+						</smartform:GroupElement>
+						<smartform:GroupElement id="malfuncManageGroupElementNotifText">
+							<smartfield:SmartField fieldGroupIds="NotificationText" id="malfuncManageSmartFieldNotifText" mandatory="true" value="{NotificationText}"/>
+						</smartform:GroupElement>
+						<smartform:GroupElement id="malfuncManageGroupElementNotifLongTextRead">
+							<smartfield:SmartField fieldGroupIds="NotificationLongTextRead" id="malfuncManageSmartFieldNotifLongTextRead"
+								value="{to_MaintNotifLongTextTP/MaintNotificationLongText}" visible="{to_MaintNotifLongTextTP/LongTextIsNotChangeable}"/>
+						</smartform:GroupElement>
+						<smartform:GroupElement id="malfuncManageGroupElementNotifLongText">
+							<smartfield:SmartField fieldGroupIds="NotificationLongText" id="malfuncManageSmartFieldNotifLongText"
+								value="{to_MaintNotifLongTextTP/MaintNotifLongTextForEdit}"
+								textLabel="{= ${to_MaintNotifLongTextTP/LongTextIsNotChangeable} ? ${i18n>xfld.addLongText} : ${/#C_MaintNotifLongTextTPType/MaintNotifLongTextForEdit/@sap:label} }"
+								width="100%" customData:multiLineSettings='\{"growing": true, "growingMaxLines" : 7}'/>
+						</smartform:GroupElement>
+						<smartform:GroupElement id="malfuncManageGroupElementEffect">
+							<smartfield:SmartField fieldGroupIds="MalfunctionEffect" value="{MalfunctionEffect}" id="malfuncManageSmartFieldEffect">
+								<smartfield:configuration>
+									<smartfield:Configuration id="malfuncManageSmartFieldEffectConfiguration" controlType="dropDownList" displayBehaviour="descriptionAndId"/>
+								</smartfield:configuration>
+							</smartfield:SmartField>
+						</smartform:GroupElement>
+						<smartform:GroupElement id="malfuncManageGroupElementMaintNotificationCode">
+							<smartfield:SmartField id="malfuncManageSmartFieldMaintNotificationCode" fieldGroupIds="MaintNotificationCode"
+								value="{MaintNotificationCode}">
+								<smartfield:configuration>
+									<smartfield:Configuration id="malfuncManageSmartFieldMaintNotificationCodeConfiguration" controlType="dropDownList"
+										displayBehaviour="descriptionAndId"/>
+								</smartfield:configuration>
+							</smartfield:SmartField>
+						</smartform:GroupElement>
+						<smartform:GroupElement id="malfuncManageGroupElementLocationDescription">
+							<smartfield:SmartField id="malfuncManageSmartFieldLocationDescription"  fieldGroupIds="LocationDescription" value="{LocationDescription}"/>
+						</smartform:GroupElement>
+						<!-- ANA001++ -->
+						<smartform:GroupElement id="customCheckboxGroupElement">
+							<CheckBox  id="nettoyageTermineCheckbox" select=".CheckBox" selected="{= ${zbrc} === 'X' }" text="nettoyage terminé en lien BRC" class="sapUiSmallMarginTop"/>
+						</smartform:GroupElement>
+						<!-- ANA001++ -->
+					</smartform:Group>
+				</smartform:groups>
+			</smartform:SmartForm>
+		</content>
+	</Dialog>
+</mvc:View>

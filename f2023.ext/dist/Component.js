@@ -1,0 +1,2 @@
+jQuery.sap.declare("customer.f2023.ext.Component");sap.ui.component.load({name:"i2d.eam.malfunction.manages1",url:"/sap/bc/ui5_ui5/sap/EAM_MALF_MANS1"});i2d.eam.malfunction.manages1.Component.extend("customer.f2023.ext.Component",{metadata:{manifest:"json"}});
+//# sourceMappingURL=Component.js.map

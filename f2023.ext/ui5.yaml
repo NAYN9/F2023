@@ -1,0 +1,42 @@
+specVersion: "2.6"
+metadata:
+  name: customer.f2023.ext
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertError: false
+        backend:
+          - path: /sap
+            url: http://AZ-PAS-DEV.rebornplastics.com:8443
+            client: "100"
+            destination: DEV_REBORN
+          - path: /resources/sap/se/mi/plm/lib/attachmentservice
+            destination: DEV_REBORN
+            url: http://AZ-PAS-DEV.rebornplastics.com:8443
+            client: "100"
+            pathPrefix: /sap/bc/ui5_ui5/sap/plm_ath_cres1
+          - path: /resources/sap/s4h/cfnd/featuretoggle
+            destination: DEV_REBORN
+            url: http://AZ-PAS-DEV.rebornplastics.com:8443
+            client: "100"
+            pathPrefix: /sap/bc/ui5_ui5/sap/featuretoggles1
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+          version: "1.96.40"
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        component: customer.f2023.ext
+        ui5Theme: sap_fiori_3        

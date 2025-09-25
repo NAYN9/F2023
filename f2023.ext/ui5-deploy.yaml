@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "2.6"
+metadata:
+  name: customer.f2023.ext
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: DEV_REBORN
+          url: http://AZ-PAS-DEV.rebornplastics.com:8443
+          client: '100'
+          language: 'FR'
+        app:
+          name: ZZF2023
+          description: Extention F2023
+          package: Z001
+          transport: DEVK902545
+        exclude:
+          - /test/

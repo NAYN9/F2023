@@ -1,0 +1,66 @@
+<!--
+
+    Copyright (C) 2009-2022 SAP SE or an SAP affiliate company. All rights reserved.
+
+-->
+<mvc:View id="idPartsListView" xmlns:customData="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:layout="sap.ui.layout" xmlns:m="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.ui.comp.smarttable" xmlns:core="sap.ui.core"
+	xmlns:ndc="sap.ndc" controllerName="i2d.eam.malfunction.manages1.controller.subview.PartsList">
+	<SmartTable id="malfuncManagePartsTable" demandPopin="true" entitySet="C_MaintOrderComponentTP" header="{i18n>xtit.parts}"
+		useVariantManagement="true" persistencyKey="malfuncManagePartsTableVariantKey" tableType="ResponsiveTable" useExportToExcel="false"
+		noData="{= ${app>/isOrderEditAllowed} ? ${i18n>ymsg.noPartsData} : null }" beforeRebindTable="onBeforeRebindTable"
+		requestAtLeastFields="MaintenanceOrder,MaintenanceOrderOperation,MaintenanceOrderComponent,DraftUUID,IsActiveEntity,Material,Material_Text,MaterialHasThumbnail"
+		enableAutoBinding="true">
+		<customToolbar>
+			<m:OverflowToolbar id="malfuncManagePartsTableOverflowToolbar" design="Transparent">
+				<m:ToolbarSpacer id="malfuncManagePartsTableOverflowToolbarSpacer"/>
+				<ndc:BarcodeScannerButton id="malfuncManagePartsTableOverflowToolbarBarcodeScannerButton" visible="{app>/isOrderEditAllowed}"
+					provideFallback="false" scanSuccess="onScanSuccess" scanFail="onScanFail" tooltip="{i18n>xtxt.scanPart}"/>
+				<m:Button id="idAddMaterialButton" text="{i18n>xbut.addpartButtonText}" press="onAddMaterial" visible="{app>/isOrderEditAllowed}"
+					tooltip="{i18n>xbut.addPart}"/>
+				<m:Button id="btnURL" text="SM" press="OnZgmaoURL"></m:Button>
+			</m:OverflowToolbar>
+		</customToolbar>
+		<m:Table id="idMalfuncManagePartsTable">
+			<m:columns>
+				<m:Column width="4rem"
+					customData:p13nData='\{"columnKey": "_Thumbnail", "columnIndex" : "0", "leadingProperty": "Material", "sortProperty": "Material", "filterProperty" : "Material", "type" : "string" }'
+					id="malfuncManagePartsTableColumnMaterialThumbnail">
+					<m:Text id="malfuncManagePartsTableColumnMaterialThumbnailText" text="{i18n>xcol.thumbnail}"/>
+				</m:Column>
+				<m:Column customData:p13nData='\{"columnKey": "_Actions", "columnIndex" : "99"}' hAlign="End" id="malfuncManagePartsTableColumnActions"
+					visible="{app>/isOrderEditAllowed}">
+					<m:Text id="malfuncManagePartsTableColumnActionsText" text="{i18n>xtit.actions}"/>
+				</m:Column>
+			</m:columns>
+			<m:items>
+				<m:ColumnListItem id="idMalfuncManagePartsTableColumnListItem">
+					<m:cells>
+						<layout:HorizontalLayout id="malfuncManagePartsTableCellMaterialHorizontalLayout">
+							<m:Image id="idMaterialThumbnailPartsImage"
+								src="{parts: [ 'Material', 'MaterialHasThumbnail' ], formatter: '.formatter.getMaterialThumbnailPartsList'}" height="3rem" width="3rem"
+								visible="{MaterialHasThumbnail}" densityAware="false">
+								<m:detailBox>
+									<m:LightBox id="idMaterialThumbnailPartsImageLightBox">
+										<m:LightBoxItem id="idMaterialThumbnailPartsImageLightBoxItem"
+											imageSrc="{parts: [ 'Material', 'MaterialHasThumbnail' ], formatter: '.formatter.getMaterialThumbnailPartsList'}"
+											alt="{ parts: [ 'i18n>xtit.imageOfMaterial', 'Material_Text', 'Material' ], formatter: 'jQuery.sap.formatMessage' }" title="{Material_Text}"
+											subtitle="{Material}"></m:LightBoxItem>
+									</m:LightBox>
+								</m:detailBox>
+							</m:Image>
+							<m:Image id="idMaterialHasThumbnailImage" src="{app>/baseUrl}/img/product_grey_128.png" height="3rem" width="3rem"
+								visible="{= !${MaterialHasThumbnail} }" densityAware="false"/>
+						</layout:HorizontalLayout>
+						<layout:HorizontalLayout id="malfuncManagePartsTableCellActionsHorizontalLayout" visible="{app>/isOrderEditAllowed}">
+							<m:Button id="idEditPartButton" text="{i18n>xbut.editpartButtonText}" tooltip="{i18n>xbut.editPart}" type="Transparent"
+								press="onEditPartPressed"/>
+							<m:Button id="idDeletePartButton" text="{i18n>xbut.deletepartButtonText}" tooltip="{i18n>xbut.deletePart}" type="Transparent"
+								press="onDeletePartPressed"/>
+						</layout:HorizontalLayout>
+					</m:cells>
+				</m:ColumnListItem>
+			</m:items>
+		</m:Table>
+	</SmartTable>
+</mvc:View>

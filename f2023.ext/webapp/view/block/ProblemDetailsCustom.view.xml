@@ -1,0 +1,44 @@
+<!--
+
+    Copyright (C) 2009-2022 SAP SE or an SAP affiliate company. All rights reserved.
+
+-->
+<mvc:View id="idProblemDetailsView" xmlns:forms="sap.ui.layout.form" xmlns:layout="sap.ui.layout" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:smartfield="sap.ui.comp.smartfield" xmlns:smartform="sap.ui.comp.smartform" xmlns="sap.m">
+	<smartform:SmartForm editTogglable="false" editable="false" flexEnabled="true" id="malfuncManageObjectPageProblemDetailsForm">
+		<smartform:layout>
+			<smartform:Layout id="idProblemDetailsLayout" labelSpanL="12" labelSpanM="12" labelSpanS="12"/>
+		</smartform:layout>
+		<smartform:groups>
+			<smartform:Group label="{i18n>xtit.problemDetails}" id="malfuncManageObjectPageProblemDetailsFormGroup">
+				<smartform:GroupElement id="malfuncManageObjectPageProblemDetailsEffectGroup">
+					<smartfield:SmartField value="{MalfunctionEffect}" fetchValueListReadOnly="false" id="malfuncManageObjectPageProblemDetailsEffectField">
+						<smartfield:configuration>
+							<smartfield:Configuration id="malfuncManageObjectPageProblemDetailsEffectFieldConfiguration" controlType="selection"
+								displayBehaviour="descriptionAndId"/>
+						</smartfield:configuration>
+					</smartfield:SmartField>
+				</smartform:GroupElement>
+				<smartform:GroupElement id="malfuncManageObjectPageProblemDetailsCodeGroup">
+					<smartfield:SmartField value="{MaintNotificationCode}" fetchValueListReadOnly="false" id="malfuncManageObjectPageProblemDetailsCodeField">
+						<smartfield:configuration>
+							<smartfield:Configuration id="malfuncManageObjectPageProblemDetailsCodeFieldConfiguration" controlType="selection"
+								displayBehaviour="descriptionAndId"/>
+						</smartfield:configuration>
+					</smartfield:SmartField>
+				</smartform:GroupElement>
+				<smartform:GroupElement id="malfuncManageObjectPageProblemDetailsLongTextGroup">
+					<smartfield:SmartField id="malfuncManageObjectPageProblemDetailsLongTextField" value="{to_MaintNotifLongTextTP/MaintNotificationLongText}"/>
+				</smartform:GroupElement>
+				<smartform:GroupElement id="malfuncManageObjectPageProblemDetailsLocationDescriptionGroup">
+					<smartfield:SmartField id="malfuncManageObjectPageProblemDetailsLocationDescriptionField" value="{LocationDescription}"/>
+				</smartform:GroupElement>
+				<!-- ANA001++ -->
+				<smartform:GroupElement id="customCheckboxGroupElement">
+					<CheckBox selected="{= ${zbrc} === 'X' }" id="nettoyageTermineCheckbox"  text="nettoyage terminé en lien BRC" class="sapUiSmallMarginTop"/>
+				</smartform:GroupElement>
+				<!-- ANA001++ -->
+			</smartform:Group>
+		</smartform:groups>
+	</smartform:SmartForm>
+</mvc:View>

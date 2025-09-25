@@ -1,0 +1,16 @@
+{
+  "view/CreateNotificationCustom.view.xml": 1744623041989,
+  "Component.js": 1741952561531,
+  "manifest.json": 1744360619456,
+  "controller/subview/PartsListCustom.controller.js": 1743779075944,
+  "controller/subview/PartsListCustom-dbg.controller.js": 1743779075944,
+  "controller/subview/PartsListCustom.controller.js.map": 1744638478773,
+  "controller/subview/PartsListCustom-dbg.controller.js.map": 1744638478677,
+  "Component-dbg.js": 1741952561531,
+  "Component.js.map": 1744638478790,
+  "Component-preload.js": 1744638478859,
+  "Component-preload.js.map": 1744638478859,
+  "view/subview/PartsListCustom.view.xml": 1744638109672,
+  "i18n/i18n.properties": 1741960475422,
+  "index.html": 1741952561531
+}
